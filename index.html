@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover creative digital products, coloring books, templates and professional design services at Pigment Creative Store.">
+  <title>Pigment Creative Store | Creative Finds for Everyone</title>
+  <style>
+    :root {
+      --brown: #5c4033;
+      --dark: #30251f;
+      --cream: #f8f5ef;
+      --white: #ffffff;
+      --muted: #81766e;
+      --accent: #c49a72;
+      --line: #e9e1d7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--dark);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .announcement {
+      background: var(--brown);
+      color: white;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    header {
+      background: rgba(248,245,239,.96);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: bold;
+      color: var(--brown);
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 13px;
+      color: #55483f;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-button {
+      background: var(--brown);
+      color: white;
+      padding: 11px 20px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: auto;
+      padding: 90px 24px 85px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(42px, 5.5vw, 68px);
+      line-height: 1.08;
+      font-weight: normal;
+      color: var(--brown);
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 490px;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .primary-button {
+      display: inline-block;
+      background: var(--brown);
+      color: white;
+      padding: 15px 26px;
+      border-radius: 4px;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .primary-button:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    .hero-art {
+      min-height: 360px;
+      background: #e9dfd1;
+      border-radius: 48% 48% 5px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-art-inner {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .hero-art .symbol {
+      font-size: 105px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .hero-art strong {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      color: var(--brown);
+      font-weight: normal;
+    }
+
+    .hero-art small {
+      display: block;
+      color: #766456;
+      letter-spacing: 3px;
+      font-size: 10px;
+      margin-top: 10px;
+    }
+
+    .section {
+      padding: 75px 24px;
+    }
+
+    .section-inner {
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, serif;
+      color: var(--brown);
+      font-size: 37px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .category {
+      background: white;
+      border: 1px solid var(--line);
+      padding: 32px 18px;
+      text-align: center;
+      transition: .2s;
+    }
+
+    .category:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .category-icon {
+      font-size: 35px;
+      margin-bottom: 14px;
+    }
+
+    .category h3 {
+      font-family: Georgia, serif;
+      color: var(--brown);
+      font-size: 19px;
+      font-weight: normal;
+      margin-bottom: 6px;
+    }
+
+    .category p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .products-section { background: white; }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product-card {
+      border: 1px solid var(--line);
+      background: white;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(60,40,25,.07);
+    }
+
+    .product-art {
+      height: 220px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 65px;
+    }
+
+    .art-one { background: #eee4d6; }
+    .art-two { background: #e6e9dd; }
+    .art-three { background: #e9dfdb; }
+
+    .product-info { padding: 22px; }
+
+    .product-tag {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .product-info h3 {
+      font-family: Georgia, serif;
+      color: var(--brown);
+      font-size: 22px;
+      font-weight: normal;
+      margin: 9px 0;
+    }
+
+    .product-info p {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 43px;
+      margin-bottom: 18px;
+    }
+
+    .product-link {
+      display: inline-block;
+      color: var(--brown);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .about {
+      background: #eee7dc;
+      text-align: center;
+    }
+
+    .about-content {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .about h2 {
+      font-family: Georgia, serif;
+      font-size: 39px;
+      font-weight: normal;
+      color: var(--brown);
+      margin-bottom: 18px;
+    }
+
+    .about p {
+      color: #766b62;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 48px 24px 25px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer .logo { color: white; }
+
+    footer p {
+      color: #c6b9ad;
+      font-size: 12px;
+    }
+
+    .copyright {
+      max-width: 1180px;
+      margin: 30px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid #55463b;
+      color: #b9aaa0;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .nav { flex-wrap: wrap; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 17px;
+        flex-wrap: wrap;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 60px;
+        gap: 35px;
+      }
+      .hero-art { min-height: 280px; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .products { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .nav { padding: 16px; }
+      .logo { font-size: 19px; }
+      .nav-button { padding: 9px 12px; }
+      .hero { padding: 55px 20px; }
+      .categories, .products { grid-template-columns: 1fr; }
+      .section { padding: 55px 20px; }
+      .section-heading h2 { font-size: 30px; }
+      .hero-art { min-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement">
+    DISCOVER SOMETHING CREATIVE · WELCOME TO OUR STORE
+  </div>
+
+  <header>
+    <nav class="nav">
+      <a href="#" class="logo">PIGMENT<span>.</span></a>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+      </div>
+
+      <a href="#products" class="nav-button">Explore Store</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Welcome to Pigment Creative Store</div>
+        <h1>Creative Finds for Everyday Inspiration.</h1>
+        <p>
+          Explore thoughtfully created digital products, delightful
+          coloring books, creative templates and professional design
+          services — all in one place.
+        </p>
+        <a href="#categories" class="primary-button">Explore Our Collection →</a>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-art-inner">
+          <span class="symbol">✦</span>
+          <strong>Make Something<br>Wonderful.</strong>
+          <small>CREATE · INSPIRE · DISCOVER</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="eyebrow">Browse Our Collection</div>
+          <h2>Explore Our Categories</h2>
+          <p>Creative solutions and inspiration for every idea.</p>
+        </div>
+
+        <div class="categories">
+          <a href="#products" class="category">
+            <div class="category-icon">📊</div>
+            <h3>Digital Products</h3>
+            <p>Useful tools and spreadsheets</p>
+          </a>
+
+          <a href="#products" class="category">
+            <div class="category-icon">📚</div>
+            <h3>Books & Coloring</h3>
+            <p>Fun books and creative activities</p>
+          </a>
+
+          <a href="#products" class="category">
+            <div class="category-icon">✏️</div>
+            <h3>Design Services</h3>
+            <p>Creative work for your brand</p>
+          </a>
+
+          <a href="#products" class="category">
+            <div class="category-icon">🎨</div>
+            <h3>Templates & More</h3>
+            <p>Resources for everyday creativity</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="eyebrow">Our Featured Collection</div>
+          <h2>Discover Something Special</h2>
+          <p>A selection of products and creative services.</p>
+        </div>
+
+        <div class="products">
+          <article class="product-card">
+            <div class="product-art art-one">🥐</div>
+            <div class="product-info">
+              <div class="product-tag">Digital Product</div>
+              <h3>Home Bakery Toolkit</h3>
+              <p>Manage recipe costs, product pricing and bakery profits with confidence.</p>
+              <a href="#contact" class="product-link">Discover Product →</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-art art-two">🦫</div>
+            <div class="product-info">
+              <div class="product-tag">Books & Coloring</div>
+              <h3>Mello Coloring Books</h3>
+              <p>Explore delightful coloring adventures filled with imagination and fun.</p>
+              <a href="#contact" class="product-link">Discover Books →</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-art art-three">✒️</div>
+            <div class="product-info">
+              <div class="product-tag">Design Services</div>
+              <h3>Creative Design</h3>
+              <p>Professional visual design for brands, authors and creative projects.</p>
+              <a href="#contact" class="product-link">Explore Services →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-content">
+        <div class="eyebrow">A Little About Us</div>
+        <h2>Creativity Made Accessible.</h2>
+        <p>
+          Pigment Creative Store brings together useful digital resources,
+          imaginative books and thoughtful design services. Our goal is
+          simple: make creativity easier, more enjoyable and accessible
+          to everyone.
+        </p>
+        <a href="#products" class="primary-button">Discover Our Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-inner">
+      <a href="#" class="logo">PIGMENT<span>.</span></a>
+      <p>Creative products. Thoughtful design. Endless possibilities.</p>
+    </div>
+    <div class="copyright">
+      © 2026 Pigment Creative Store. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
